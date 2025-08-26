@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: "crediya"
+  main:
+    web-application-type: reactive
+
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/crediya
+    username: postgres
+    password: 1234
+
+  flyway:
+    enabled: true
+    url: jdbc:postgresql://localhost:5432/crediya
+    user: postgres
+    password: 1234
+    schemas: public
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+cors:
+  allowed-origins: "http://localhost:4200,http://localhost:8080"
